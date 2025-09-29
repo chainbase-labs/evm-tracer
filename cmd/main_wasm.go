@@ -30,7 +30,7 @@ func wrapData(data any) js.Value {
 }
 
 // trace
-// params: chain_id:int, rpcBlockString:string, rpcPrestateString:string, trace_type: string
+// params: chain_id:int, rawBlock:string, rawPreState:string, trace_type: string
 func trace(this js.Value, args []js.Value) any {
 	chainConfig, err := tracer.GetChainConfig(uint64(args[0].Int()))
 	if err != nil {

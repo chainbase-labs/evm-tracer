@@ -17,12 +17,14 @@ func main() {
 	endpoint := "https://eth-mainnet.g.alchemy.com/v2/xZF7o-Vl3z94HOqwaQtrZP06swu4_E15"
 	blockNumber := int64(20000000)
 
+	// 1, get chain config.
 	chainConfig, err := tracer.GetChainConfig(1)
 	if err != nil {
 		log.Printf("Error getting chain config: %v", err)
 		panic(err)
 	}
 
+	// 2,  get full block and prestate
 	remoteNode, err := tracer.NewClient(endpoint)
 	if err != nil {
 		log.Printf("Error creating client: %v", err)
@@ -47,7 +49,9 @@ func main() {
 	}
 	log.Printf("Fetched block and prestate in %s", time.Since(start))
 
-	results, receipts, err := tracer.TraceBlock(ctx, chainConfig, rawBlock, rawPreState, []string{"callTracer"})
+	// 3, set custom tracer, and parallel re-execution of txs in memory EVM.
+	customTracers := []string{"callTracer"}
+	results, receipts, err := tracer.TraceBlock(ctx, chainConfig, rawBlock, rawPreState, customTracers)
 	var jsonData = map[string]interface{}{
 		"results":  results,
 		"receipts": receipts,
@@ -55,7 +59,7 @@ func main() {
 	}
 	log.Printf("Traced block in %s", time.Since(start))
 
-	// Print results as JSON
+	// 4, print results as JSON
 	v, err := json.Marshal(jsonData)
 	fmt.Println(string(v))
 }
