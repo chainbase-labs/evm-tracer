@@ -1,6 +1,6 @@
 # evm-tracer
 
-stateless EVM custom tracer.
+prestate-based stateless EVM custom tracer.
 
 ```go
 func main() {
