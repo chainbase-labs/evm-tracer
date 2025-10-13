@@ -2,7 +2,7 @@ module evm-tracer
 
 go 1.25.1
 
-replace github.com/ethereum/go-ethereum => github.com/ethereum-optimism/op-geth v1.101602.3
+replace github.com/ethereum/go-ethereum => github.com/ethereum-optimism/op-geth v1.101603.1
 
 replace github.com/syndtr/goleveldb => github.com/zzir/goleveldb v0.0.0-20250928203125-3d14c90b1ef2
 
