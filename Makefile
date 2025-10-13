@@ -4,3 +4,6 @@ wasm:
 
 evm-tracer:
 	go build -ldflags="-s -w -buildid=" -trimpath  -o bin/evm-tracer cmd/main.go
+
+run: evm-tracer
+	./bin/evm-tracer
